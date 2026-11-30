@@ -1,4 +1,7 @@
 import boto3
+import logging
+
+log = logging.getLogger(__name__)
 
 
 class TextractService:
@@ -7,54 +10,15 @@ class TextractService:
         self.bucket_name = storage_service.get_storage_location()
 
     def detect_text(self, file_name):
-        print("file_name", file_name)
-        print("self: ", self)
-        print("self.bucket_name", self.bucket_name)
+        log.info("[textract] detecting text for bucket=%s key=%s", self.bucket_name, file_name)
         response = self.client.detect_document_text(
-            Document = {
-                'S3Object': {
-                    'Bucket': self.bucket_name,
-                    'Name': file_name
-                }
-            }
+            Document={'S3Object': {'Bucket': self.bucket_name, 'Name': file_name}}
         )
-        # print("response: ", response['Blocks'])
-
-        lines = []
-        for detection in response['Blocks']:
-            if detection['BlockType'] == 'LINE' or detection['BlockType'] == 'WORD':
-                # print("detection: ", detection)
-                lines.append({
-                    'text': detection['Text'],
-                    'confidence': detection['Confidence'],
-                    'boundingBox': detection['Geometry']['BoundingBox']
-                })
-
-        print("lines: ", lines)
-
+        lines = [
+            {'text': b['Text'], 'confidence': b['Confidence'], 'boundingBox': b['Geometry']['BoundingBox']}
+            for b in response['Blocks']
+            if b['BlockType'] in ('LINE', 'WORD')
+        ]
+        log.info("[textract] extracted %d lines/words", len(lines))
+        log.debug("[textract] lines=%s", lines)
         return lines
-
-
-# class TextractService:
-#     def _init_(self):
-#         self.client = boto3.client('textract')
-#         # self.bucket_name = storage_service.get_storage_location()
-
-#     def detect_text(self, image_name):
-#         response = self.client.detect_document_text(
-#         Document={
-#             'S3Object': {
-#                 'Bucket': 'businesscardner1234',
-#                 'Name': image_name
-#             }
-#         })
-
-#         str_op = []
-#         for item in response['Blocks']:
-#             if (item['BlockType'] =='Line' or item['BlockType'] == 'WORD'):
-#                 str_op.append(item['Text'])
-
-#         final_string = ' '.join(str_op)
-#         print(final_string)
-
-#         return final_string

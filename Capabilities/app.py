@@ -1,3 +1,4 @@
+import logging
 from chalice import Chalice, Response
 from chalicelib.services import storage_service, recognition_service, textract_service, named_entity_recognition_service
 from chalicelib.services.dynamo_service import DynamoService
@@ -5,8 +6,14 @@ from chalicelib.routes.images import images_routes
 from chalicelib.routes.cards import cards_routes
 from chalicelib.routes.packages import packages_routes
 
+logging.basicConfig(
+    level=logging.DEBUG,
+    format='%(asctime)s [%(levelname)s] %(name)s: %(message)s'
+)
+
 app = Chalice(app_name='Capabilities')
 app.debug = True
+app.log.setLevel(logging.DEBUG)
 
 # Services
 storage_location = 'business-cards-bucket2'
