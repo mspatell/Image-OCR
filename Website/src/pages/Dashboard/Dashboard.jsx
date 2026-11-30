@@ -109,9 +109,9 @@ function Dashboard() {
             {/* Upload Actions */}
             <Container header={<Header variant="h2">Choose a scan option</Header>}>
               <SpaceBetween direction="horizontal" size="xs">
-                <ScanButton id="cs-file" label="Upload & Scan" icon="upload" onChange={handleOnImageChange} />
+                <ScanButton id="cs-file" label="Upload & Scan Business Card" icon="upload" onChange={handleOnImageChange} />
                 <ScanButton id="cs-capture" label="Capture & Scan" icon="video-on" onChange={handleOnImageChange} capture="environment" />
-                <ScanButton id="cs-package" label="Package Label" icon="search" onChange={handleOnPackageChange} />
+                <ScanButton id="cs-package" label="Extract Package Label Info" icon="search" onChange={handleOnPackageChange} />
               </SpaceBetween>
             </Container>
 
@@ -130,7 +130,7 @@ function Dashboard() {
                   </div>
                 </Container>
 
-                <Container header={<Header variant="h2">{scanMode === "card" ? "Extracted Details" : "Package Details"}</Header>}>
+                <Container header={<Header variant="h2">{scanMode === "card" ? "Extracted Info" : "Label Info"}</Header>}>
                   {scanMode === "card" ? (
                     <InfoCard cardDetails={cardDetails} handleChangeInput={handleChangeInput} />
                   ) : (
