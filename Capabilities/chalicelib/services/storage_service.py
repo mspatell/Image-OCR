@@ -17,15 +17,16 @@ class StorageService:
             self.client.put_object(
                 Bucket=self.bucket_name,
                 Body=file_bytes,
-                Key=file_name,
-                ACL='public-read'
+                Key=file_name
             )
             logging.info(f"File uploaded successfully: {file_name}")
         except Exception as e:
             logging.error(f"Error occurred while uploading file: {str(e)}")
             raise
 
-        return {
-            'fileId': file_name,
-            'fileUrl': f"http://{self.bucket_name}.s3.amazonaws.com/{file_name}"
-        }
+        url = self.client.generate_presigned_url(
+            'get_object',
+            Params={'Bucket': self.bucket_name, 'Key': file_name},
+            ExpiresIn=3600
+        )
+        return {'fileId': file_name, 'fileUrl': url}

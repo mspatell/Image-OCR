@@ -3,7 +3,9 @@
   "app_name": "Capabilities",
   "stages": {
     "dev": {
-      "api_gateway_stage": "api"
+      "api_gateway_stage": "api",
+      "autogen_policy": false,
+      "iam_policy_file": "policy-dev.json"
     }
   },
   "api_gateway_endpoint_type": "REGIONAL",
